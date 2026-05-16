@@ -1,0 +1,57 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>Machine Learning - Category - Isaac Weintraub</title>
+        <link>http://localhost:1313/categories/machine-learning/</link>
+        <description>Machine Learning - Category - Isaac Weintraub</description>
+        <generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 15 Mar 2024 00:00:00 &#43;0000</lastBuildDate><atom:link href="http://localhost:1313/categories/machine-learning/" rel="self" type="application/rss+xml" /><item>
+    <title>Towards Efficient Deep Learning Networks</title>
+    <link>http://localhost:1313/publications/efficient-deep-learning/</link>
+    <pubDate>Fri, 15 Mar 2024 00:00:00 &#43;0000</pubDate>
+    <author>xxxx</author>
+    <guid>http://localhost:1313/publications/efficient-deep-learning/</guid>
+    <description><![CDATA[<h2 id="introduction">Introduction</h2>
+<p>This section introduces the problem and motivation for efficient deep learning.</p>
+<h2 id="methodology">Methodology</h2>
+<p>We propose a progressive pruning approach that iteratively removes the least important connections.</p>
+<h2 id="experimental-results">Experimental Results</h2>
+<p>Our experiments show significant improvements in both speed and model size.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The proposed method provides an effective way to create efficient neural networks.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Reference 1</li>
+<li>Reference 2</li>
+</ol>]]></description>
+</item>
+<item>
+    <title>Federated Learning for Privacy-Preserving Machine Learning</title>
+    <link>http://localhost:1313/publications/federated-learning/</link>
+    <pubDate>Wed, 10 Jan 2024 00:00:00 &#43;0000</pubDate>
+    <author>xxxx</author>
+    <guid>http://localhost:1313/publications/federated-learning/</guid>
+    <description><![CDATA[<h2 id="introduction">Introduction</h2>
+<p>Privacy concerns in machine learning motivate decentralized training approaches.</p>
+<h2 id="methodology">Methodology</h2>
+<p>We propose a gradient compression and differential privacy scheme for federated learning.</p>
+<h2 id="experimental-results">Experimental Results</h2>
+<p>Results show 40% reduction in communication cost with minimal accuracy loss.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Our federated learning framework effectively balances privacy, efficiency, and accuracy.</p>]]></description>
+</item>
+<item>
+    <title>Graph Neural Networks for Knowledge Graph Completion</title>
+    <link>http://localhost:1313/publications/gnn-knowledge-graph/</link>
+    <pubDate>Mon, 20 Nov 2023 00:00:00 &#43;0000</pubDate>
+    <author>xxxx</author>
+    <guid>http://localhost:1313/publications/gnn-knowledge-graph/</guid>
+    <description><![CDATA[<h2 id="introduction">Introduction</h2>
+<p>Knowledge graphs represent relationships between entities and concepts.</p>
+<h2 id="proposed-method">Proposed Method</h2>
+<p>Our GNN architecture combines message passing with semantic representations.</p>
+<h2 id="experimental-evaluation">Experimental Evaluation</h2>
+<p>We evaluate on FB15k, WN18RR, and other standard benchmarks.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Our approach significantly improves knowledge graph completion accuracy.</p>]]></description>
+</item>
+</channel>
+</rss>

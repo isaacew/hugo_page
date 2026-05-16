@@ -1,0 +1,22 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>Deep Learning - Category - Isaac Weintraub</title>
+        <link>http://localhost:1313/categories/deep-learning/</link>
+        <description>Deep Learning - Category - Isaac Weintraub</description>
+        <generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sun, 20 Aug 2023 00:00:00 &#43;0000</lastBuildDate><atom:link href="http://localhost:1313/categories/deep-learning/" rel="self" type="application/rss+xml" /><item>
+    <title>Vision Transformers with Adaptive Token Pruning</title>
+    <link>http://localhost:1313/publications/vision-transformers/</link>
+    <pubDate>Sun, 20 Aug 2023 00:00:00 &#43;0000</pubDate>
+    <author>xxxx</author>
+    <guid>http://localhost:1313/publications/vision-transformers/</guid>
+    <description><![CDATA[<h2 id="introduction">Introduction</h2>
+<p>Vision Transformers are powerful but computationally expensive for real-world deployment.</p>
+<h2 id="adaptive-token-pruning">Adaptive Token Pruning</h2>
+<p>We propose a learnable gating mechanism to identify and remove redundant visual tokens.</p>
+<h2 id="experimental-results">Experimental Results</h2>
+<p>Our method achieves 35% reduction in FLOPs on ImageNet-21K with 0.5% accuracy drop.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Adaptive token pruning enables efficient Vision Transformers for resource-constrained devices.</p>]]></description>
+</item>
+</channel>
+</rss>

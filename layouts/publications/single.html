@@ -1,0 +1,292 @@
+{{ define "main" }}
+<article class="page single">
+  <h1 class="post-title">
+    {{ .Title }}
+  </h1>
+
+  {{- if .Params.authors -}}
+  <div class="post-meta">
+    <span class="post-author">
+      <i class="fa-solid fa-user"></i>&nbsp;
+      {{ delimit .Params.authors ", " }}
+    </span>
+    {{- if .Params.year }}
+      <span class="post-date">
+        <i class="fa-solid fa-calendar"></i>&nbsp;
+        {{ .Params.year }}
+      </span>
+    {{- end }}
+    {{- if .Params.journal }}
+      <span class="post-journal">
+        <i class="fa-solid fa-book"></i>&nbsp;
+        {{ .Params.journal }}
+        {{- if .Params.volume }} ({{ .Params.volume }}{{ if .Params.issue }}/{{ .Params.issue }}{{ end }}){{ end }}
+      </span>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  {{- if .Params.image }}
+  <div class="post-image">
+    <img src="{{ .Params.image | relURL }}" alt="{{ .Title }}">
+  </div>
+  {{- end }}
+
+  {{- if .Params.abstract }}
+  <div class="publication-abstract">
+    <h3><i class="fa-solid fa-pen"></i> Abstract</h3>
+    <p>{{ .Params.abstract }}</p>
+  </div>
+  {{- end }}
+
+  {{- if or .Params.links .Params.pdf }}
+  <div class="publication-links">
+    <h3><i class="fa-solid fa-link"></i> Links</h3>
+    <div class="link-buttons">
+      {{- if .Params.pdf }}
+      <a href="{{ .Params.pdf | relURL }}" class="btn btn-primary" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-pdf"></i> Download PDF
+      </a>
+      {{- end }}
+      {{- if .Params.links }}
+        {{- range .Params.links }}
+        <a href="{{ .url }}" class="btn btn-secondary" target="_blank" rel="noopener">
+          <i class="{{ .icon }}"></i> {{ .name }}
+        </a>
+        {{- end }}
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+
+  {{- if .Params.bibtex }}
+  <div class="publication-bibtex">
+    <h3><i class="fa-solid fa-quote-left"></i> Cite This Paper</h3>
+    <div class="bibtex-container">
+      <button class="copy-btn" onclick="copyBibtex(this)">Copy</button>
+      <pre class="bibtex-code"><code>{{ .Params.bibtex }}</code></pre>
+    </div>
+  </div>
+  {{- end }}
+
+  {{- if .Keywords }}
+  <div class="publication-keywords">
+    <h3><i class="fa-solid fa-tag"></i> Keywords</h3>
+    <div class="keywords-list">
+      {{- range .Params.keywords }}
+      <span class="keyword-badge">{{ . }}</span>
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+
+  {{- if or .Params.tags .Params.categories }}
+  <div class="post-footer">
+    {{- if .Params.categories }}
+    <div class="post-categories">
+      <i class="fa-solid fa-folder"></i>
+      {{- range .Params.categories }}
+      <a href="{{ relURL (printf "/categories/%s/" (. | urlize)) }}">{{ . }}</a>
+      {{- end }}
+    </div>
+    {{- end }}
+    {{- if .Params.tags }}
+    <div class="post-tags">
+      <i class="fa-solid fa-tag"></i>
+      {{- range .Params.tags }}
+      <a href="{{ relURL (printf "/tags/%s/" (. | urlize)) }}">{{ . }}</a>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+  {{- end }}
+</article>
+
+<style>
+.publication-abstract,
+.publication-links,
+.publication-bibtex,
+.publication-keywords {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background-color: var(--card-background);
+  border-radius: 8px;
+  border-left: 4px solid var(--primary-color);
+}
+
+.publication-abstract h3,
+.publication-links h3,
+.publication-bibtex h3,
+.publication-keywords h3 {
+  margin-top: 0;
+  color: var(--primary-color);
+}
+
+.link-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: var(--border-color);
+  color: var(--text-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.bibtex-container {
+  position: relative;
+  background-color: var(--code-background);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bibtex-code {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  z-index: 10;
+}
+
+.copy-btn:hover {
+  opacity: 0.9;
+}
+
+.keywords-list {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.keyword-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 20px;
+  font-size: 0.875rem;
+}
+
+.post-image {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.post-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+  color: var(--text-color-secondary);
+}
+
+.post-author,
+.post-date,
+.post-journal {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.post-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.post-categories,
+.post-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.post-categories a,
+.post-tags a {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  margin-right: 0.5rem;
+  background-color: var(--border-color);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--primary-color);
+  transition: all 0.3s ease;
+}
+
+.post-categories a:hover,
+.post-tags a:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+</style>
+
+<script>
+function copyBibtex(button) {
+  const codeElement = button.nextElementSibling.querySelector('code');
+  const text = codeElement.textContent;
+  
+  navigator.clipboard.writeText(text).then(() => {
+    const originalText = button.textContent;
+    button.textContent = 'Copied!';
+    setTimeout(() => {
+      button.textContent = originalText;
+    }, 2000);
+  });
+}
+</script>
+{{ end }}

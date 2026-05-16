@@ -1,0 +1,512 @@
+{{ define "main" }}
+<article class="page publications-list">
+  <h1>{{ .Title }}</h1>
+
+  {{- if .Content }}
+  <div class="page-summary">
+    {{ .Content }}
+  </div>
+  {{- end }}
+
+  <!-- Search and Filter Section -->
+  <div class="publications-controls">
+    <div class="search-box">
+      <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Search by title, author, year, or keywords..."
+        class="search-input"
+      >
+      <i class="fa-solid fa-search search-icon"></i>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-group">
+        <label for="yearFilter">Year:</label>
+        <select id="yearFilter" class="filter-select">
+          <option value="">All Years</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="categoryFilter">Category:</label>
+        <select id="categoryFilter" class="filter-select">
+          <option value="">All Categories</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="keywordFilter">Keyword:</label>
+        <select id="keywordFilter" class="filter-select">
+          <option value="">All Keywords</option>
+        </select>
+      </div>
+
+      <button id="clearFilters" class="btn-clear">Clear Filters</button>
+    </div>
+  </div>
+
+  <!-- Results Counter -->
+  <div class="results-info">
+    <span id="resultCount">{{ len .Pages }} publications</span>
+  </div>
+
+  <!-- Publications List -->
+  <div class="publications-grid" id="publicationsGrid">
+    {{- range .Pages }}
+    <div class="publication-card" data-publication-data='{{ .Params | jsonify }}'>
+      <div class="card-header">
+        <h3 class="card-title">
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h3>
+      </div>
+
+      {{- if .Params.authors }}
+      <div class="card-authors">
+        <i class="fa-solid fa-user"></i>
+        {{ delimit .Params.authors ", " }}
+      </div>
+      {{- end }}
+
+      <div class="card-meta">
+        {{- if .Params.year }}
+        <span class="meta-item">
+          <i class="fa-solid fa-calendar"></i>
+          {{ .Params.year }}
+        </span>
+        {{- end }}
+        {{- if .Params.journal }}
+        <span class="meta-item">
+          <i class="fa-solid fa-book"></i>
+          {{ .Params.journal }}
+        </span>
+        {{- end }}
+      </div>
+
+      {{- if .Params.abstract }}
+      <div class="card-abstract">
+        {{ .Params.abstract | truncate 150 }}
+      </div>
+      {{- end }}
+
+      {{- if .Params.keywords }}
+      <div class="card-keywords">
+        {{- range first 3 .Params.keywords }}
+        <span class="keyword-tag">{{ . }}</span>
+        {{- end }}
+        {{- if gt (len .Params.keywords) 3 }}
+        <span class="keyword-tag">+{{ sub (len .Params.keywords) 3 }} more</span>
+        {{- end }}
+      </div>
+      {{- end }}
+
+      <div class="card-footer">
+        <a href="{{ .RelPermalink }}" class="card-link">View Details</a>
+        {{- if .Params.pdf }}
+        <a href="{{ .Params.pdf | relURL }}" class="card-link pdf-link" target="_blank" rel="noopener">
+          <i class="fa-solid fa-file-pdf"></i>
+        </a>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+
+  <!-- No Results Message -->
+  <div id="noResults" class="no-results" style="display: none;">
+    <p>No publications found matching your search criteria. Try adjusting your filters.</p>
+  </div>
+</article>
+
+<style>
+.publications-list {
+  width: 100%;
+}
+
+.publications-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 2rem 0;
+  padding: 2rem;
+  background-color: var(--card-background);
+  border-radius: 8px;
+  border-left: 4px solid var(--primary-color);
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--text-color-secondary);
+}
+
+.filter-section {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-group label {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.filter-select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--background);
+  color: var(--text-color);
+  cursor: pointer;
+  min-width: 120px;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.btn-clear {
+  padding: 0.5rem 1rem;
+  background-color: var(--border-color);
+  color: var(--text-color);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-clear:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.results-info {
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+  color: var(--text-color-secondary);
+}
+
+.publications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.publication-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background-color: var(--card-background);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.publication-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+  border-color: var(--primary-color);
+}
+
+.card-header {
+  margin-bottom: 0.75rem;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.card-title a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.card-title a:hover {
+  color: var(--primary-color-opacity);
+  text-decoration: underline;
+}
+
+.card-authors {
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+  color: var(--text-color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-meta {
+  display: flex;
+  gap: 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.85rem;
+  color: var(--text-color-secondary);
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-abstract {
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.card-keywords {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.keyword-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--primary-color-opacity);
+  color: var(--primary-color);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.card-footer {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.card-link {
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  flex-grow: 1;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.card-link:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.card-link.pdf-link {
+  flex-grow: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+}
+
+.no-results {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-color-secondary);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .publications-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .publications-controls {
+    padding: 1rem;
+  }
+
+  .filter-section {
+    flex-direction: column;
+  }
+
+  .filter-group,
+  .filter-select,
+  .btn-clear {
+    width: 100%;
+  }
+
+  .card-footer {
+    flex-direction: column;
+  }
+
+  .card-link {
+    width: 100%;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const publicationsGrid = document.getElementById('publicationsGrid');
+  const searchInput = document.getElementById('searchInput');
+  const yearFilter = document.getElementById('yearFilter');
+  const categoryFilter = document.getElementById('categoryFilter');
+  const keywordFilter = document.getElementById('keywordFilter');
+  const clearFiltersBtn = document.getElementById('clearFilters');
+  const resultCount = document.getElementById('resultCount');
+  const noResults = document.getElementById('noResults');
+
+  // Extract publications data
+  const publications = Array.from(document.querySelectorAll('.publication-card')).map(card => {
+    try {
+      return JSON.parse(card.getAttribute('data-publication-data'));
+    } catch (e) {
+      return {};
+    }
+  });
+
+  // Populate filter options
+  function populateFilters() {
+    const years = new Set();
+    const categories = new Set();
+    const keywords = new Set();
+
+    publications.forEach(pub => {
+      if (pub.year) years.add(pub.year.toString());
+      if (pub.categories) pub.categories.forEach(cat => categories.add(cat));
+      if (pub.keywords) pub.keywords.forEach(kw => keywords.add(kw));
+    });
+
+    // Sort years descending
+    Array.from(years).sort((a, b) => b - a).forEach(year => {
+      const option = document.createElement('option');
+      option.value = year;
+      option.textContent = year;
+      yearFilter.appendChild(option);
+    });
+
+    // Add categories
+    Array.from(categories).sort().forEach(cat => {
+      const option = document.createElement('option');
+      option.value = cat;
+      option.textContent = cat;
+      categoryFilter.appendChild(option);
+    });
+
+    // Add keywords
+    Array.from(keywords).sort().forEach(kw => {
+      const option = document.createElement('option');
+      option.value = kw;
+      option.textContent = kw;
+      keywordFilter.appendChild(option);
+    });
+  }
+
+  // Filter publications
+  function filterPublications() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const selectedYear = yearFilter.value;
+    const selectedCategory = categoryFilter.value;
+    const selectedKeyword = keywordFilter.value;
+
+    const cards = document.querySelectorAll('.publication-card');
+    let visibleCount = 0;
+
+    cards.forEach((card, index) => {
+      const pub = publications[index];
+      let matches = true;
+
+      // Search filter
+      if (searchTerm) {
+        const title = pub.title ? pub.title.toLowerCase() : '';
+        const authors = pub.authors ? pub.authors.map(a => a.toLowerCase()).join(' ') : '';
+        const abstract = pub.abstract ? pub.abstract.toLowerCase() : '';
+        const keywords = pub.keywords ? pub.keywords.map(k => k.toLowerCase()).join(' ') : '';
+        
+        matches = title.includes(searchTerm) || 
+                 authors.includes(searchTerm) || 
+                 abstract.includes(searchTerm) ||
+                 keywords.includes(searchTerm);
+      }
+
+      // Year filter
+      if (matches && selectedYear) {
+        matches = pub.year && pub.year.toString() === selectedYear;
+      }
+
+      // Category filter
+      if (matches && selectedCategory) {
+        matches = pub.categories && pub.categories.includes(selectedCategory);
+      }
+
+      // Keyword filter
+      if (matches && selectedKeyword) {
+        matches = pub.keywords && pub.keywords.includes(selectedKeyword);
+      }
+
+      if (matches) {
+        card.style.display = '';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    // Update result count and no results message
+    resultCount.textContent = `${visibleCount} publication${visibleCount !== 1 ? 's' : ''}`;
+    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+
+  // Event listeners
+  searchInput.addEventListener('input', filterPublications);
+  yearFilter.addEventListener('change', filterPublications);
+  categoryFilter.addEventListener('change', filterPublications);
+  keywordFilter.addEventListener('change', filterPublications);
+
+  clearFiltersBtn.addEventListener('click', function() {
+    searchInput.value = '';
+    yearFilter.value = '';
+    categoryFilter.value = '';
+    keywordFilter.value = '';
+    filterPublications();
+  });
+
+  // Initialize
+  populateFilters();
+});
+</script>
+{{ end }}

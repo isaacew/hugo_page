@@ -1,0 +1,458 @@
+{{ define "main" }}
+<div class="home-page">
+  {{- /* Profile Section */ -}}
+  {{- if .Params.profile.enable }}
+  <section class="profile-section">
+    <div class="profile-container">
+      {{- if .Params.profile.image }}
+      <div class="profile-image">
+        <img src="{{ .Params.profile.image | relURL }}" alt="Profile" class="profile-photo">
+      </div>
+      {{- end }}
+      
+      <div class="profile-content">
+        {{- if .Params.profile.title }}
+        <h1 class="profile-title">{{ .Params.profile.title }}</h1>
+        {{- end }}
+        
+        {{- if .Params.profile.subtitle }}
+        <p class="profile-subtitle">{{ .Params.profile.subtitle }}</p>
+        {{- end }}
+        
+        {{- if .Params.profile.bio }}
+        <div class="profile-bio">
+          {{ .Params.profile.bio | markdownify }}
+        </div>
+        {{- end }}
+        
+        {{- /* Social Links */ -}}
+        {{- if and .Params.social.enable .Params.social.links }}
+        <div class="social-links">
+          {{- range .Params.social.links }}
+          <a href="{{ .url }}" class="social-link" title="{{ .name }}" target="_blank" rel="noopener noreferrer">
+            <i class="{{ .icon }}"></i>
+            <span class="social-label">{{ .name }}</span>
+          </a>
+          {{- end }}
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- /* Recent Publications Section */ -}}
+  {{- if .Params.recentPubs.enable }}
+  {{- $publications := where .Site.RegularPages "Type" "publications" }}
+  {{- if $publications }}
+  <section class="recent-publications-section">
+    <div class="section-container">
+      <h2 class="section-title">
+        {{ .Params.recentPubs.title | default "Recent Publications" }}
+      </h2>
+      
+      <div class="publications-preview">
+        {{- $count := .Params.recentPubs.count | default 5 }}
+        {{- range first $count (sort $publications "Date" "desc") }}
+        <div class="publication-preview-card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </h3>
+          </div>
+
+          {{- if .Params.authors }}
+          <div class="card-authors">
+            <i class="fas fa-user"></i>
+            {{ delimit .Params.authors ", " }}
+          </div>
+          {{- end }}
+
+          <div class="card-meta">
+            {{- if .Params.year }}
+            <span class="meta-item">
+              <i class="fas fa-calendar"></i>
+              {{ .Params.year }}
+            </span>
+            {{- end }}
+            {{- if .Params.journal }}
+            <span class="meta-item">
+              <i class="fas fa-book"></i>
+              {{ .Params.journal }}
+            </span>
+            {{- end }}
+          </div>
+
+          {{- if .Params.abstract }}
+          <div class="card-abstract">
+            {{ .Params.abstract | truncate 150 }}
+          </div>
+          {{- end }}
+
+          <div class="card-footer">
+            <a href="{{ .RelPermalink }}" class="card-link">View Full Paper</a>
+            {{- if .Params.pdf }}
+            <a href="{{ .Params.pdf | relURL }}" class="card-link pdf-link" target="_blank" rel="noopener">
+              <i class="fas fa-file-pdf"></i>
+            </a>
+            {{- end }}
+          </div>
+        </div>
+        {{- end }}
+      </div>
+
+      <div class="view-all-link">
+        <a href="/publications/" class="btn-view-all">View All Publications →</a>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+  {{- end }}
+
+  {{- /* Page Content */ -}}
+  {{- if .Content }}
+  <section class="page-content">
+    <div class="section-container">
+      {{ .Content }}
+    </div>
+  </section>
+  {{- end }}
+</div>
+
+<style>
+.home-page {
+  width: 100%;
+}
+
+/* Profile Section */
+.profile-section {
+  margin-bottom: 3rem;
+  padding: 3rem 0;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.profile-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.profile-image {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-photo {
+  width: 280px;
+  height: 280px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  border: 3px solid var(--primary-color);
+  transition: transform 0.3s ease;
+}
+
+.profile-photo:hover {
+  transform: scale(1.02);
+}
+
+.profile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.profile-title {
+  margin: 0;
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  line-height: 1.2;
+}
+
+.profile-subtitle {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--text-color-secondary);
+}
+
+.profile-bio {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-color);
+}
+
+.profile-bio p {
+  margin: 0.5rem 0;
+}
+
+/* Social Links */
+.social-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.social-link:hover {
+  background-color: var(--primary-color-opacity);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.social-link i {
+  font-size: 1.1rem;
+}
+
+.social-label {
+  display: inline;
+}
+
+/* Recent Publications Section */
+.recent-publications-section {
+  margin: 3rem 0;
+  padding: 3rem 0;
+}
+
+.section-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.section-title {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.publications-preview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.publication-preview-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background-color: var(--card-background);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.publication-preview-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  margin-bottom: 0.75rem;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.card-title a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.card-title a:hover {
+  text-decoration: underline;
+}
+
+.card-authors {
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+  color: var(--text-color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-meta {
+  display: flex;
+  gap: 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.85rem;
+  color: var(--text-color-secondary);
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-abstract {
+  margin: 1rem 0;
+  font-size: 0.95rem;
+  color: var(--text-color);
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.card-footer {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.card-link {
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  flex-grow: 1;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.card-link:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.card-link.pdf-link {
+  flex-grow: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+}
+
+.view-all-link {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.btn-view-all {
+  display: inline-block;
+  padding: 1rem 2rem;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-view-all:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.page-content {
+  margin: 3rem 0;
+  padding: 2rem;
+  background-color: var(--card-background);
+  border-radius: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .profile-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .profile-title {
+    font-size: 2rem;
+  }
+
+  .profile-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .profile-photo {
+    width: 220px;
+    height: 220px;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .social-links {
+    justify-content: center;
+  }
+
+  .social-link .social-label {
+    display: none;
+  }
+
+  .publications-preview {
+    gap: 1rem;
+  }
+
+  .card-footer {
+    flex-direction: column;
+  }
+
+  .card-link {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-title {
+    font-size: 1.5rem;
+  }
+
+  .profile-photo {
+    width: 180px;
+    height: 180px;
+  }
+
+  .social-links {
+    gap: 0.5rem;
+  }
+
+  .social-link {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .section-title {
+    font-size: 1.2rem;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+}
+</style>
+{{ end }}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Publications on Isaac Weintraub</title>
+    <link>http://localhost:1313/publications/</link>
+    <description>Recent content in Publications on Isaac Weintraub</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 15 Mar 2024 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/publications/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Towards Efficient Deep Learning Networks</title>
+      <link>http://localhost:1313/publications/efficient-deep-learning/</link>
+      <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications/efficient-deep-learning/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;&#xA;&lt;p&gt;This section introduces the problem and motivation for efficient deep learning.&lt;/p&gt;&#xA;&lt;h2 id=&#34;methodology&#34;&gt;Methodology&lt;/h2&gt;&#xA;&lt;p&gt;We propose a progressive pruning approach that iteratively removes the least important connections.&lt;/p&gt;&#xA;&lt;h2 id=&#34;experimental-results&#34;&gt;Experimental Results&lt;/h2&gt;&#xA;&lt;p&gt;Our experiments show significant improvements in both speed and model size.&lt;/p&gt;&#xA;&lt;h2 id=&#34;conclusion&#34;&gt;Conclusion&lt;/h2&gt;&#xA;&lt;p&gt;The proposed method provides an effective way to create efficient neural networks.&lt;/p&gt;&#xA;&lt;h2 id=&#34;references&#34;&gt;References&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;Reference 1&lt;/li&gt;&#xA;&lt;li&gt;Reference 2&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+    </item>
+    <item>
+      <title>Federated Learning for Privacy-Preserving Machine Learning</title>
+      <link>http://localhost:1313/publications/federated-learning/</link>
+      <pubDate>Wed, 10 Jan 2024 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications/federated-learning/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;&#xA;&lt;p&gt;Privacy concerns in machine learning motivate decentralized training approaches.&lt;/p&gt;&#xA;&lt;h2 id=&#34;methodology&#34;&gt;Methodology&lt;/h2&gt;&#xA;&lt;p&gt;We propose a gradient compression and differential privacy scheme for federated learning.&lt;/p&gt;&#xA;&lt;h2 id=&#34;experimental-results&#34;&gt;Experimental Results&lt;/h2&gt;&#xA;&lt;p&gt;Results show 40% reduction in communication cost with minimal accuracy loss.&lt;/p&gt;&#xA;&lt;h2 id=&#34;conclusion&#34;&gt;Conclusion&lt;/h2&gt;&#xA;&lt;p&gt;Our federated learning framework effectively balances privacy, efficiency, and accuracy.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Graph Neural Networks for Knowledge Graph Completion</title>
+      <link>http://localhost:1313/publications/gnn-knowledge-graph/</link>
+      <pubDate>Mon, 20 Nov 2023 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications/gnn-knowledge-graph/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;&#xA;&lt;p&gt;Knowledge graphs represent relationships between entities and concepts.&lt;/p&gt;&#xA;&lt;h2 id=&#34;proposed-method&#34;&gt;Proposed Method&lt;/h2&gt;&#xA;&lt;p&gt;Our GNN architecture combines message passing with semantic representations.&lt;/p&gt;&#xA;&lt;h2 id=&#34;experimental-evaluation&#34;&gt;Experimental Evaluation&lt;/h2&gt;&#xA;&lt;p&gt;We evaluate on FB15k, WN18RR, and other standard benchmarks.&lt;/p&gt;&#xA;&lt;h2 id=&#34;conclusion&#34;&gt;Conclusion&lt;/h2&gt;&#xA;&lt;p&gt;Our approach significantly improves knowledge graph completion accuracy.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Vision Transformers with Adaptive Token Pruning</title>
+      <link>http://localhost:1313/publications/vision-transformers/</link>
+      <pubDate>Sun, 20 Aug 2023 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications/vision-transformers/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;&#xA;&lt;p&gt;Vision Transformers are powerful but computationally expensive for real-world deployment.&lt;/p&gt;&#xA;&lt;h2 id=&#34;adaptive-token-pruning&#34;&gt;Adaptive Token Pruning&lt;/h2&gt;&#xA;&lt;p&gt;We propose a learnable gating mechanism to identify and remove redundant visual tokens.&lt;/p&gt;&#xA;&lt;h2 id=&#34;experimental-results&#34;&gt;Experimental Results&lt;/h2&gt;&#xA;&lt;p&gt;Our method achieves 35% reduction in FLOPs on ImageNet-21K with 0.5% accuracy drop.&lt;/p&gt;&#xA;&lt;h2 id=&#34;conclusion&#34;&gt;Conclusion&lt;/h2&gt;&#xA;&lt;p&gt;Adaptive token pruning enables efficient Vision Transformers for resource-constrained devices.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Attention Mechanisms in Natural Language Understanding</title>
+      <link>http://localhost:1313/publications/attention-mechanisms/</link>
+      <pubDate>Wed, 15 Jun 2022 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/publications/attention-mechanisms/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;&#xA;&lt;p&gt;Attention mechanisms revolutionized sequence modeling in NLP.&lt;/p&gt;&#xA;&lt;h2 id=&#34;evolution-of-attention&#34;&gt;Evolution of Attention&lt;/h2&gt;&#xA;&lt;p&gt;From simple dot-product attention to multi-head mechanisms.&lt;/p&gt;&#xA;&lt;h2 id=&#34;current-applications&#34;&gt;Current Applications&lt;/h2&gt;&#xA;&lt;p&gt;Transformers and their variants dominate modern NLP.&lt;/p&gt;&#xA;&lt;h2 id=&#34;future-directions&#34;&gt;Future Directions&lt;/h2&gt;&#xA;&lt;p&gt;Emerging approaches for efficient attention computation.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

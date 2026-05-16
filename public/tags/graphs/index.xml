@@ -1,0 +1,22 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>Graphs - Tag - Isaac Weintraub</title>
+        <link>http://localhost:1313/tags/graphs/</link>
+        <description>Graphs - Tag - Isaac Weintraub</description>
+        <generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 20 Nov 2023 00:00:00 &#43;0000</lastBuildDate><atom:link href="http://localhost:1313/tags/graphs/" rel="self" type="application/rss+xml" /><item>
+    <title>Graph Neural Networks for Knowledge Graph Completion</title>
+    <link>http://localhost:1313/publications/gnn-knowledge-graph/</link>
+    <pubDate>Mon, 20 Nov 2023 00:00:00 &#43;0000</pubDate>
+    <author>xxxx</author>
+    <guid>http://localhost:1313/publications/gnn-knowledge-graph/</guid>
+    <description><![CDATA[<h2 id="introduction">Introduction</h2>
+<p>Knowledge graphs represent relationships between entities and concepts.</p>
+<h2 id="proposed-method">Proposed Method</h2>
+<p>Our GNN architecture combines message passing with semantic representations.</p>
+<h2 id="experimental-evaluation">Experimental Evaluation</h2>
+<p>We evaluate on FB15k, WN18RR, and other standard benchmarks.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Our approach significantly improves knowledge graph completion accuracy.</p>]]></description>
+</item>
+</channel>
+</rss>

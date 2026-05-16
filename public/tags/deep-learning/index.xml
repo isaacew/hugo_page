@@ -1,0 +1,22 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>Deep Learning - Tag - Isaac Weintraub</title>
+        <link>http://localhost:1313/tags/deep-learning/</link>
+        <description>Deep Learning - Tag - Isaac Weintraub</description>
+        <generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 15 Jun 2022 00:00:00 &#43;0000</lastBuildDate><atom:link href="http://localhost:1313/tags/deep-learning/" rel="self" type="application/rss+xml" /><item>
+    <title>Attention Mechanisms in Natural Language Understanding</title>
+    <link>http://localhost:1313/publications/attention-mechanisms/</link>
+    <pubDate>Wed, 15 Jun 2022 00:00:00 &#43;0000</pubDate>
+    <author>xxxx</author>
+    <guid>http://localhost:1313/publications/attention-mechanisms/</guid>
+    <description><![CDATA[<h2 id="introduction">Introduction</h2>
+<p>Attention mechanisms revolutionized sequence modeling in NLP.</p>
+<h2 id="evolution-of-attention">Evolution of Attention</h2>
+<p>From simple dot-product attention to multi-head mechanisms.</p>
+<h2 id="current-applications">Current Applications</h2>
+<p>Transformers and their variants dominate modern NLP.</p>
+<h2 id="future-directions">Future Directions</h2>
+<p>Emerging approaches for efficient attention computation.</p>]]></description>
+</item>
+</channel>
+</rss>
